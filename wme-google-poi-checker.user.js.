@@ -2,16 +2,23 @@
 // @name         WME Google POI Checker
 // @namespace    local.wme.google.poi.checker
 // @author       dinkaftac
-// @version      0.1.1
+// @version      0.1.3
 // @description  Lists Waze places whose linked Google place is permanently closed, temporarily closed or gone (broken link). Host script for the "WME Utils - SDK Google Link Enhancer" library.
+// @match        https://www.waze.com/editor*
 // @match        https://www.waze.com/*/editor*
+// @match        https://beta.waze.com/editor*
 // @match        https://beta.waze.com/*/editor*
 // @exclude      https://www.waze.com/user/editor*
 // @exclude      https://www.waze.com/editor/sdk/*
+// @exclude      https://www.waze.com/*/editor/sdk/*
 // @require      https://unpkg.com/@turf/turf@7/turf.min.js
 // @require      https://update.greasyfork.org/scripts/569692/1955890/WME%20Utils%20-%20SDK%20Google%20Link%20Enhancer.js
 // @run-at       document-end
 // @grant        none
+// @homepageURL  https://github.com/dinkaftac/wme-google-poi-checker
+// @supportURL   https://github.com/dinkaftac/wme-google-poi-checker/issues
+// @updateURL    https://raw.githubusercontent.com/dinkaftac/wme-google-poi-checker/main/wme-google-poi-checker.user.js
+// @downloadURL  https://raw.githubusercontent.com/dinkaftac/wme-google-poi-checker/main/wme-google-poi-checker.user.js
 // ==/UserScript==
 
 /* global getWmeSdk, SDKGoogleLinkEnhancer, turf */
@@ -242,7 +249,7 @@
     };
 
     root.append(
-      h('div', { className: 'gpc-header' }, h('span', { className: 'gpc-title', textContent: NAME }), h('span', { textContent: 'v0.1.1', style: 'font-size:10px;opacity:.8' })),
+      h('div', { className: 'gpc-header' }, h('span', { className: 'gpc-title', textContent: NAME }), h('span', { textContent: 'v0.1.2', style: 'font-size:10px;opacity:.8' })),
       h('div', { className: 'gpc-card' },
         check('Highlight closed / broken Google links on the map (asks Google about every place in view: slow, leave off when editing roads)', readOn(), v => { saveOn(v); try { if (v) GLE.enable(); else GLE.disable(); } catch (e) { warn('enable/disable failed', e); } }),
         check('Show temporarily closed places', GLE.showTempClosedPOIs, v => { try { GLE.showTempClosedPOIs = v; render(); } catch (e) { warn('toggle failed', e); } }),
